@@ -371,7 +371,7 @@ final class Engine
 
             if ($usePcntl) {
                 pcntl_alarm(0);
-                pcntl_signal(SIGALRM, is_callable($previousHandler) || is_int($previousHandler) ? $previousHandler : SIG_DFL);
+                pcntl_signal(SIGALRM, $this->signalHandler($previousHandler));
                 pcntl_async_signals($previousAsync);
             } elseif ($timeLimit > 0) {
                 // @codeCoverageIgnoreStart
@@ -488,6 +488,14 @@ final class Engine
         foreach (array_keys(self::$pendingFiles) as $file) {
             self::removeFile($file);
         }
+    }
+
+    /**
+     * The handler to restore: what pcntl_signal_get_handler() returned, or SIG_DFL.
+     */
+    private function signalHandler(mixed $handler): callable|int
+    {
+        return is_callable($handler) || is_int($handler) ? $handler : SIG_DFL;
     }
 
     private static function removeFile(string $file): void

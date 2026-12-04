@@ -1,20 +1,26 @@
 version: 2
 updates:
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
     labels:
-      - "dependencies"
-
-  - package-ecosystem: "composer"
-    directory: "/"
+      - dependencies
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+  - package-ecosystem: composer
+    directories:
+      - /
     schedule:
-      interval: "weekly"
+      interval: weekly
     labels:
-      - "dependencies"
-
+      - dependencies
+    cooldown:
+      default-days: 3
   - package-ecosystem: bundler
     directory: "/docs"
     schedule:
